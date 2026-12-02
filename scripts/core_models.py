@@ -20,6 +20,8 @@ CORE_MODELS: tuple[str, ...] = (
     "models.gp_marginal_matern52",                          # small marginal GP
     "models.marginalized_gaussian_mixture_model",           # mixture
     "models.irt_survey_zerosum_categorical",                # zero-sum tables + categorical
+    "models.survey_split_ballot_multinomial",               # packed logit axis + split-ballot row gathers
+    "models.survey_split_ballot_scoped_multinomial",        # module-scoped writes into the packed axis
     "models_discrete.occupancy_crossbill",                  # logp-only discrete path
 )
 
