@@ -1,4 +1,4 @@
-# Benchmark Core (27 models)
+# Benchmark Core (29 models)
 
 A curated subset of the catalogue chosen to give diverse coverage for
 benchmarking and optimization research: small ↔ large, centered ↔ noncentered
@@ -51,5 +51,13 @@ discrete-vars model so the logp-only codepath is exercised.
     likelihood over an (N, G, K) logit array; sized as a numba compile-cost sentinel
     (the cost is superlinear in table count)
 
+27. `models/survey_split_ballot_multinomial.py` — split-ballot survey: 21 scaled zero-sum tables
+    written into one packed (N, 120) logit matrix, one scale per (table, question), each
+    module's Categorical reading `mu[rows][:, cols]`; sized so that in-place validation and
+    the merging of destroyed gradient buffers show in the rewrite time
+28. `models/survey_split_ballot_scoped_multinomial.py` — the same survey with 18 tables that
+    each belong to one module, written into that module's columns in alternating order; each
+    likelihood reads a slice of a matrix built by 19 writes
+
 ## Discrete free variables
-27. `models_discrete/occupancy_crossbill.py` — exercises the logp-only path
+29. `models_discrete/occupancy_crossbill.py` — exercises the logp-only path
