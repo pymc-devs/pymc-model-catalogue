@@ -43,8 +43,10 @@ def build_model():
             strict=True,
             name="hidden_markov_forward",
         )
-        final = pt.concatenate([initial_logp[None, :], filtered], axis=0)[-1]
-        return pt.logsumexp(final)
+        # scan returns full_trace[1:]. The underlying buffer includes the
+        # initial state, so its last entry is valid even with no transitions.
+        full_trace = filtered.owner.inputs[0]
+        return pt.logsumexp(full_trace[-1])
 
     with (
         ZipFile(
